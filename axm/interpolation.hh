@@ -15,7 +15,7 @@ namespace axm
   /// \param progress 0-1
   /// \param curve ==1 is linear, >1 is ease in-out, <1 is inverse ease in-out
   template <typename T>
-  [[nodiscard]] T alerp(const T a, const T b, const T progress, const T curve)
+  UseResult T alerp(const T a, const T b, const T progress, const T curve)
   {
     T expProg = std::pow(progress, curve);
     T lerp = expProg / (expProg + std::pow(T(1) - progress, curve));
@@ -27,7 +27,7 @@ namespace axm
   /// \param b End
   /// \param progress 0-1
   template <typename T>
-  [[nodiscard]] T loglerp(const T a, const T b, const T progress)
+  UseResult T loglerp(const T a, const T b, const T progress)
   {
     return a * std::pow(b / a, progress);
   }
@@ -48,7 +48,7 @@ namespace axm
   /// \param b End
   /// \param progress 0-1
   template <typename T>
-  [[nodiscard]] T lerp(const T a, const T b, const T progress)
+  UseResult T lerp(const T a, const T b, const T progress)
   {
     return a + (b - a) * progress;
   }
@@ -56,7 +56,7 @@ namespace axm
   //Vec2
   /// Lerp between 2 2-dimensional vectors
   template <typename T>
-  [[nodiscard]] vec2<T> lerp(const vec2<T>& src, const vec2<T>& dest, const float progress)
+  UseResult vec2<T> lerp(const vec2<T>& src, const vec2<T>& dest, const float progress)
   {
     vec2<T> out;
     out.x() = lerp(src.x(), dest.x(), progress);
@@ -66,39 +66,39 @@ namespace axm
 
   /// Ease out lerp: fast in slow out
   template <typename T>
-  [[nodiscard]] vec2<T> eoerp(const vec2<T>& src, const vec2<T>& dest, const float progress)
+  UseResult vec2<T> eoerp(const vec2<T>& src, const vec2<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)(std::sin(progress * std::numbers::pi * T(0.5))));
   }
 
   /// Ease in lerp: slow in fast out
   template <typename T>
-  [[nodiscard]] vec2<T> eierp(const vec2<T>& src, const vec2<T>& dest, const float progress)
+  UseResult vec2<T> eierp(const vec2<T>& src, const vec2<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)(T(1) - std::cos(progress * std::numbers::pi * T(0.5))));
   }
 
   /// Exponential ease out lerp: fast in slower out
   template <typename T>
-  [[nodiscard]] vec2<T> exeoerp(const vec2<T>& src, const vec2<T>& dest, float progress)
+  UseResult vec2<T> exeoerp(const vec2<T>& src, const vec2<T>& dest, float progress)
   {
     return lerp(src, dest, (float)(std::sin((progress * progress) * std::numbers::pi * T(0.5))));
   }
 
   /// Exponential ease in lerp: slower in fast out
-  template <typename T> [[nodiscard]] vec2<T> exeierp(const vec2<T>& src, const vec2<T>& dest, const float progress)
+  template <typename T> UseResult vec2<T> exeierp(const vec2<T>& src, const vec2<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)(T(1) - std::cos((progress * progress) * std::numbers::pi * T(0.5))));
   }
 
   /// Smoothstep lerp: slow in slow out
-  template <typename T> [[nodiscard]] vec2<T> serp(const vec2<T>& src, const vec2<T>& dest, const float progress)
+  template <typename T> UseResult vec2<T> serp(const vec2<T>& src, const vec2<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)((progress * progress) * (T(3) - (T(2) * progress))));
   }
 
   /// Smootherstep lerp: slower in slower out
-  template <typename T> [[nodiscard]] vec2<T> sserp(const vec2<T>& src, const vec2<T>& dest, const float progress)
+  template <typename T> UseResult vec2<T> sserp(const vec2<T>& src, const vec2<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)(std::pow(progress, 3) * (progress * (T(6) * progress - T(15)) + T(10))));
   }
@@ -107,7 +107,7 @@ namespace axm
   //Vec3
   /// Lerp between 2 3-dimensional vectors
   template <typename T>
-  [[nodiscard]] vec3<T> lerp(const vec3<T>& src, const vec3<T>& dest, const float progress)
+  UseResult vec3<T> lerp(const vec3<T>& src, const vec3<T>& dest, const float progress)
   {
     vec3<T> out;
     out[0] = progress * dest[0] + (T(1) - progress) * src[0];
@@ -118,49 +118,49 @@ namespace axm
 
   /// Ease out lerp: fast in slow out
   template <typename T>
-  [[nodiscard]] vec3<T> eoerp(const vec3<T>& src, const vec3<T>& dest, const float progress)
+  UseResult vec3<T> eoerp(const vec3<T>& src, const vec3<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)(std::sin(progress * std::numbers::pi * T(0.5))));
   }
 
   /// Ease in lerp: slow in fast out
   template <typename T>
-  [[nodiscard]] vec3<T> eierp(const vec3<T>& src, const vec3<T>& dest, const float progress)
+  UseResult vec3<T> eierp(const vec3<T>& src, const vec3<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)(T(1) - std::cos(progress * std::numbers::pi * T(0.5))));
   }
 
   /// Exponential ease out lerp: fast in slower out
   template <typename T>
-  [[nodiscard]] vec3<T> exeoerp(const vec3<T>& src, const vec3<T>& dest, const float progress)
+  UseResult vec3<T> exeoerp(const vec3<T>& src, const vec3<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)(std::sin((progress * progress) * std::numbers::pi * T(0.5))));
   }
 
   /// Exponential ease in lerp slower in fast out
   template <typename T>
-  [[nodiscard]] vec3<T> exeierp(const vec3<T>& src, const vec3<T>& dest, const float progress)
+  UseResult vec3<T> exeierp(const vec3<T>& src, const vec3<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)(T(1) - std::cos((progress * progress) * std::numbers::pi * T(0.5))));
   }
 
   /// Smoothstep lerp: slow in slow out
   template <typename T>
-  [[nodiscard]] vec3<T> serp(const vec3<T>& src, const vec3<T>& dest, const float progress)
+  UseResult vec3<T> serp(const vec3<T>& src, const vec3<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)((progress * progress) * (T(3) - (T(2) * progress))));
   }
 
   /// Smootherstep lerp: slower in slower out
   template <typename T>
-  [[nodiscard]] vec3<T> sserp(const vec3<T>& src, const vec3<T>& dest, const float progress)
+  UseResult vec3<T> sserp(const vec3<T>& src, const vec3<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)(std::pow(progress, 3) * (progress * (T(6) * progress - T(15)) + T(10))));
   }
 
   /// Lerp between 2 4-dimensional vectors
   template <typename T>
-  [[nodiscard]] vec4<T> lerp(const vec4<T>& src, const vec4<T>& dest, float progress)
+  UseResult vec4<T> lerp(const vec4<T>& src, const vec4<T>& dest, float progress)
   {
     vec4<T> out;
     out[0] = progress * dest[0] + (1 - progress) * src[0];
@@ -172,48 +172,48 @@ namespace axm
 
   /// Ease out lerp: fast in slow out
   template <typename T>
-  [[nodiscard]] vec4<T> eoerp(const vec4<T>& src, const vec4<T>& dest, const float progress)
+  UseResult vec4<T> eoerp(const vec4<T>& src, const vec4<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)(std::sin(progress * std::numbers::pi * T(0.5))));
   }
 
   /// Ease in lerp: slow in fast out
   template <typename T>
-  [[nodiscard]] vec4<T> eierp(const vec4<T>& src, const vec4<T>& dest, const float progress)
+  UseResult vec4<T> eierp(const vec4<T>& src, const vec4<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)(T(1) - std::cos(progress * std::numbers::pi * T(0.5))));
   }
 
   /// Exponential ease out lerp: fast in slower out
   template <typename T>
-  [[nodiscard]] vec4<T> exeoerp(const vec4<T>& src, const vec4<T>& dest, const float progress)
+  UseResult vec4<T> exeoerp(const vec4<T>& src, const vec4<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)(std::sin((progress * progress) * std::numbers::pi * T(0.5))));
   }
 
   /// Exponential ease in lerp: slower in fast out
   template <typename T>
-  [[nodiscard]] vec4<T> exeierp(const vec4<T>& src, const vec4<T>& dest, const float progress)
+  UseResult vec4<T> exeierp(const vec4<T>& src, const vec4<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)(T(1) - std::cos((progress * progress) * std::numbers::pi * T(0.5))));
   }
 
   /// Smoothstep lerp: slow in slow out
   template <typename T>
-  [[nodiscard]] vec4<T> serp(const vec4<T>& src, const vec4<T>& dest, const float progress)
+  UseResult vec4<T> serp(const vec4<T>& src, const vec4<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)((progress * progress) * (T(3) - (T(2) * progress))));
   }
 
   /// Smootherstep lerp: slower in slower out
   template <typename T>
-  [[nodiscard]] vec4<T> sserp(const vec4<T>& src, const vec4<T>& dest, const float progress)
+  UseResult vec4<T> sserp(const vec4<T>& src, const vec4<T>& dest, const float progress)
   {
     return lerp(src, dest, (float)(std::pow(progress, 3) * (progress * (T(6) * progress - T(15)) + T(10))));
   }
 
   template <typename T>
-  Const UseResult CannotFail
+  Pure UseResult CannotFail
   auto lerp(const quat<T>& a, const quat<T>& b, const T t) -> quat<T>
   {
     return quat<T>{a * (1.0f - t) + b * t};
@@ -221,7 +221,7 @@ namespace axm
 
   /// Quaternion spherical linear interpolation
   template <MathStorageType T>
-  Const UseResult CannotFail
+  Pure UseResult CannotFail
   auto slerp(const quat<T>& a, const quat<T>& b, const T t) -> quat<T>
   {
     quat<T> aNorm = normalize(a);

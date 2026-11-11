@@ -23,37 +23,37 @@ namespace axm
       this->position = position;
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator == (const circle& other) const -> bool
     {
       return this->radius == other.radius && this->position == other.position;
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto move(const vec2<T>& offset) const -> circle
     {
       return {this->radius, this->position + offset};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto setPosition(const vec2<T>& pos) const -> circle
     {
       return {this->radius, pos};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getRadius() const -> T
     {
       return this->radius;
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getDiameter() const -> T
     {
       return this->radius * T(2);
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getPosition() const -> vec2<T>
     {
       return this->position;

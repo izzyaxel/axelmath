@@ -21,37 +21,37 @@ namespace axm
       this->position = position;
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator == (const sphere& other) const -> bool
     {
       return this->radius == other.radius && this->position == other.position;
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto move(const vec3<T>& offset) const -> sphere
     {
       return {this->radius, this->position + offset};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto setPosition(const vec3<T>& pos) const -> sphere
     {
       return {this->radius, pos};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getRadius() const -> T
     {
       return this->radius;
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getDiameter() const -> T
     {
       return this->radius * T(2);
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getPosition() const -> vec3<T>
     {
       return this->position;

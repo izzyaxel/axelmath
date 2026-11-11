@@ -42,20 +42,20 @@ namespace axm
       this->lowerRight = {center.x() + halfW, center.y() - halfH};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto move(const T xOffset, const T yOffset) const -> aabb2d
     {
       vec2 off{xOffset, yOffset};
       return {this->upperLeft + off, this->lowerRight + off};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto move(const vec2<T> offset) const -> aabb2d
     {
       return {this->upperLeft + offset, this->lowerRight + offset};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto setPosition(const vec2<T> cent) const -> aabb2d
     {
       T width = this->getWidth();
@@ -63,67 +63,67 @@ namespace axm
       return {cent, width, height};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto minX() const -> T
     {
       return this->upperLeft.x();
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto maxX() const -> T
     {
       return this->lowerRight.x();
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto minY() const -> T
     {
       return this->lowerRight.y();
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto maxY() const -> T
     {
       return this->upperLeft.y();
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getCenter() const -> vec2<T>
     {
       return this->center;
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getUpperLeft() const -> vec2<T>
     {
       return this->upperLeft;
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getUpperRight() const -> vec2<T>
     {
       return vec2{this->lowerRight.x(), this->upperLeft.y()};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getLowerLeft() const -> vec2<T>
     {
       return vec2{this->upperLeft.x(), this->lowerRight.y()};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getLowerRight() const -> vec2<T>
     {
       return this->lowerRight;
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getWidth() const -> T
     {
       return dist(this->upperLeft.x(), this->lowerRight.x());
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getHeight() const -> T
     {
       return dist(this->upperLeft.y(), this->lowerRight.y());

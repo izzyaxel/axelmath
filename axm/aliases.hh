@@ -23,11 +23,6 @@ namespace axm
   /// On most other compilers this is a non-enforceable contract with the user of this library
 #define Pure [[gnu::pure]]
 
-  /// Tag for functions that depend only on the arguments passed to them
-  /// On GCC/MinGW this is an enforced contract with the user of this library
-  /// On most other compilers this is a non-enforceable contract with the user of this library
-#define Const [[gnu::const]]
-
   using i8 = int8_t;
   using u8 = uint8_t;
   using i16 = int16_t;

@@ -64,7 +64,7 @@ namespace axm
       this->botLL = newCenterPosition - offset;
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto extents() const -> vec3<T>
     {
       return
@@ -75,13 +75,13 @@ namespace axm
       };
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto halfExtents() const -> vec3<T>
     {
       return this->extents() / T(2);
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getCenter() const -> vec3<T>
     {
       vec3 offset = halfExtents();
@@ -89,103 +89,103 @@ namespace axm
     }
 
     //Corner getters
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getTopUL() const -> vec3<T>
     {
       return vec2{this->botLL.x(), this->topUR.y(), this->topUR.z()};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getTopUR() const -> vec3<T>
     {
       return this->topUR;
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getTopLR() const -> vec3<T>
     {
       return vec2{this->topUR.x(), this->topUR.y(), this->botLL.z()};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getTopLL() const -> vec3<T>
     {
       return vec2{this->botLL.x(), this->topUR.y(), this->botLL.z()};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getBotUL() const -> vec3<T>
     {
       return vec2{this->botLL.x(), this->botLL.y(), this->topUR.z()};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getBotUR() const -> vec3<T>
     {
       return vec2{this->topUR.x(), this->botLL.y(), this->topUR.z()};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getBotLR() const -> vec3<T>
     {
       return vec2{this->topUR.x(), this->botLL.y(), this->botLL.z()};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getBotLL() const -> vec3<T>
     {
       return this->botLL;
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getWidth() const -> T
     {
       return dist(this->topUR.x(), this->botLL.x());
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getHeight() const -> T
     {
       return dist(this->topUR.y(), this->botLL.y());
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto getDepth() const -> T
     {
       return dist(this->topUR.z(), this->botLL.z());
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto minX() const -> T
     {
       return std::min(this->topUR.x(), this->botLL.x());
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto maxX() const -> T
     {
       return std::max(this->topUR.x(), this->botLL.x());
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto minY() const -> T
     {
       return std::min(this->topUR.y(), this->botLL.y());
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto maxY() const -> T
     {
       return std::max(this->topUR.y(), this->botLL.y());
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto minZ() const -> T
     {
       return std::min(this->topUR.z(), this->botLL.z());
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto maxZ() const -> T
     {
       return std::max(this->topUR.z(), this->botLL.z());

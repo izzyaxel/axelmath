@@ -68,22 +68,22 @@ namespace axm
     }
 
     //Value access
-    Const UseResult CannotFail auto x1() const -> T {return this->data[0][0];}
-    Const UseResult CannotFail auto y1() const -> T {return this->data[0][1];}
-    Const UseResult CannotFail auto z1() const -> T {return this->data[0][2];}
-    Const UseResult CannotFail auto w1() const -> T {return this->data[0][3];}
-    Const UseResult CannotFail auto x2() const -> T {return this->data[1][0];}
-    Const UseResult CannotFail auto y2() const -> T {return this->data[1][1];}
-    Const UseResult CannotFail auto z2() const -> T {return this->data[1][2];}
-    Const UseResult CannotFail auto w2() const -> T {return this->data[1][3];}
-    Const UseResult CannotFail auto x3() const -> T {return this->data[2][0];}
-    Const UseResult CannotFail auto y3() const -> T {return this->data[2][1];}
-    Const UseResult CannotFail auto z3() const -> T {return this->data[2][2];}
-    Const UseResult CannotFail auto w3() const -> T {return this->data[2][3];}
-    Const UseResult CannotFail auto x4() const -> T {return this->data[3][0];}
-    Const UseResult CannotFail auto y4() const -> T {return this->data[3][1];}
-    Const UseResult CannotFail auto z4() const -> T {return this->data[3][2];}
-    Const UseResult CannotFail auto w4() const -> T {return this->data[3][3];}
+    Pure UseResult CannotFail auto x1() const -> T {return this->data[0][0];}
+    Pure UseResult CannotFail auto y1() const -> T {return this->data[0][1];}
+    Pure UseResult CannotFail auto z1() const -> T {return this->data[0][2];}
+    Pure UseResult CannotFail auto w1() const -> T {return this->data[0][3];}
+    Pure UseResult CannotFail auto x2() const -> T {return this->data[1][0];}
+    Pure UseResult CannotFail auto y2() const -> T {return this->data[1][1];}
+    Pure UseResult CannotFail auto z2() const -> T {return this->data[1][2];}
+    Pure UseResult CannotFail auto w2() const -> T {return this->data[1][3];}
+    Pure UseResult CannotFail auto x3() const -> T {return this->data[2][0];}
+    Pure UseResult CannotFail auto y3() const -> T {return this->data[2][1];}
+    Pure UseResult CannotFail auto z3() const -> T {return this->data[2][2];}
+    Pure UseResult CannotFail auto w3() const -> T {return this->data[2][3];}
+    Pure UseResult CannotFail auto x4() const -> T {return this->data[3][0];}
+    Pure UseResult CannotFail auto y4() const -> T {return this->data[3][1];}
+    Pure UseResult CannotFail auto z4() const -> T {return this->data[3][2];}
+    Pure UseResult CannotFail auto w4() const -> T {return this->data[3][3];}
     UseResult CannotFail          auto x1() -> T& {return this->data[0][0];}
     UseResult CannotFail          auto y1() -> T& {return this->data[0][1];}
     UseResult CannotFail          auto z1() -> T& {return this->data[0][2];}
@@ -102,22 +102,22 @@ namespace axm
     UseResult CannotFail          auto w4() -> T& {return this->data[3][3];}
 
     //Column access
-    Const UseResult CannotFail auto col0() const -> vec4<T> {return this->data[0];}
-    Const UseResult CannotFail auto col1() const -> vec4<T> {return this->data[1];}
-    Const UseResult CannotFail auto col2() const -> vec4<T> {return this->data[2];}
-    Const UseResult CannotFail auto col3() const -> vec4<T> {return this->data[3];}
+    Pure UseResult CannotFail auto col0() const -> vec4<T> {return this->data[0];}
+    Pure UseResult CannotFail auto col1() const -> vec4<T> {return this->data[1];}
+    Pure UseResult CannotFail auto col2() const -> vec4<T> {return this->data[2];}
+    Pure UseResult CannotFail auto col3() const -> vec4<T> {return this->data[3];}
     UseResult CannotFail          auto col0() -> vec4<T>& {return this->data[0];}
     UseResult CannotFail          auto col1() -> vec4<T>& {return this->data[1];}
     UseResult CannotFail          auto col2() -> vec4<T>& {return this->data[2];}
     UseResult CannotFail          auto col3() -> vec4<T>& {return this->data[3];}
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator == (const mat4x4& other) const -> bool
     {
       return this->data[0] == other.data[0] && this->data[1] == other.data[1] && this->data[2] == other.data[2] && this->data[3] == other.data[3];
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator * (T val) const -> mat4x4 requires(MathStorageType<T>)
     {
       return
@@ -129,7 +129,7 @@ namespace axm
       };
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator * (const mat4x4& other) const -> mat4x4 requires(MathStorageType<T>)
     {
       return
@@ -161,7 +161,7 @@ namespace axm
       };
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator * (const vec4<T>& vec) const -> vec4<T> requires(MathStorageType<T>)
     {
       return

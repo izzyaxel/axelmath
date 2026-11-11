@@ -74,75 +74,75 @@ namespace axm
       return this->data[index];
     }
 
-    Const UseResult CannotFail auto x() const -> T {return this->data[0];}
-    Const UseResult CannotFail auto y() const -> T {return this->data[1];}
+    Pure UseResult CannotFail auto x() const -> T {return this->data[0];}
+    Pure UseResult CannotFail auto y() const -> T {return this->data[1];}
     UseResult CannotFail       auto x() -> T& {return this->data[0];}
     UseResult CannotFail       auto y() -> T& {return this->data[1];}
-    Const UseResult CannotFail auto width() const ->  T {return this->data[0];}
-    Const UseResult CannotFail auto height() const -> T {return this->data[1];}
+    Pure UseResult CannotFail auto width() const ->  T {return this->data[0];}
+    Pure UseResult CannotFail auto height() const -> T {return this->data[1];}
     UseResult CannotFail       auto width() ->  T& {return this->data[0];}
     UseResult CannotFail       auto height() -> T& {return this->data[1];}
-    Const UseResult CannotFail auto min() const -> T {return this->data[0];}
-    Const UseResult CannotFail auto max() const -> T {return this->data[1];}
+    Pure UseResult CannotFail auto min() const -> T {return this->data[0];}
+    Pure UseResult CannotFail auto max() const -> T {return this->data[1];}
     UseResult CannotFail       auto min() -> T& {return this->data[0];}
     UseResult CannotFail       auto max() -> T& {return this->data[1];}
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator == (const vec2& other) const -> bool requires(HasEquivalenceOperator<T>)
     {
       return this->x() == other.x() && this->y() == other.y();
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator < (const vec2& other) const -> bool requires(HasComparisonOperators<T>)
     {
       return this->x() < other.x() && this->y() < other.y();
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator > (const vec2& other) const -> bool requires(HasComparisonOperators<T>)
     {
       return this->x() > other.x() && this->y() > other.y();
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator <= (const vec2& other) const -> bool requires(HasComparisonOperators<T>)
     {
       return this->x() <= other.x() && this->y() <= other.y();
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator >= (const vec2& other) const -> bool requires(HasComparisonOperators<T>)
     {
       return this->x() >= other.x() && this->y() >= other.y();
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator - () const -> vec2 requires(IsNumeric<T>)
     {
       vec2 out{-this->x(), -this->y()};
       return out;
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator + (const vec2& other) const -> vec2 requires(IsNumeric<T>)
     {
       return {this->x() + other.x(), this->y() + other.y()};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator - (const vec2& other) const -> vec2 requires(IsNumeric<T>)
     {
       return {this->x() - other.x(), this->y() - other.y()};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator * (const vec2& other) const -> vec2 requires(IsNumeric<T>)
     {
       return {this->x() * other.x(), this->y() * other.y()};
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator / (const vec2& other) const -> vec2 requires(IsNumeric<T>)
     {
       return {this->x() / other.x(), this->y() / other.y()};
@@ -175,28 +175,28 @@ namespace axm
     //Converting
 
     template <typename U>
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator + (U other) const -> vec2
     {
       return {this->x() + T(other), this->y() + T(other)};
     }
 
     template <typename U>
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator - (U other) const -> vec2
     {
       return {this->x() - T(other), this->y() - T(other)};
     }
 
     template <typename U>
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator * (U other) const -> vec2
     {
       return {this->x() * T(other), this->y() * T(other)};
     }
 
     template <typename U>
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto operator / (U other) const -> vec2
     {
       return {this->x() / T(other), this->y() / T(other)};
@@ -238,7 +238,7 @@ namespace axm
       return *this;
     }
 
-    Const UseResult CannotFail
+    Pure UseResult CannotFail
     auto toString() const -> std::string requires(ConvertibleToString<T>)
     {
       std::string out = "(vec2)\n[";
