@@ -151,25 +151,33 @@ namespace axm
     CannotFail
     auto operator += (const vec2& other) -> vec2 requires(IsNumeric<T>)
     {
-      return {this->x() + other.x(), this->y() + other.y()};
+      this->x() += other.x();
+      this->y() += other.y();
+      return *this;
     }
 
     CannotFail
     auto operator -= (const vec2& other) -> vec2 requires(IsNumeric<T>)
     {
-      return {this->x() - other.x(), this->y() - other.y()};
+      this->x() -= other.x();
+      this->y() -= other.y();
+      return *this;
     }
 
     CannotFail
     auto operator *= (const vec2& other) -> vec2 requires(IsNumeric<T>)
     {
-      return {this->x() * other.x(), this->y() * other.y()};
+      this->x() *= other.x();
+      this->y() *= other.y();
+      return *this;
     }
 
     CannotFail
     auto operator /= (const vec2& other) -> vec2 requires(IsNumeric<T>)
     {
-      return {this->x() / other.x(), this->y() / other.y()};
+      this->x() /= other.x();
+      this->y() /= other.y();
+      return *this;
     }
 
     //Converting
