@@ -62,40 +62,19 @@ namespace axm
       return this->data[index];
     }
 
-    Pure UseResult CannotFail auto x() const -> T {return this->data.at(0);}
-    Pure UseResult CannotFail auto y() const -> T {return this->data.at(1);}
-    Pure UseResult CannotFail auto z() const -> T {return this->data.at(2);}
-    UseResult CannotFail          auto x() -> T& {return this->data.at(0);}
-    UseResult CannotFail          auto y() -> T& {return this->data.at(1);}
-    UseResult CannotFail          auto z() -> T& {return this->data.at(2);}
-    Pure UseResult CannotFail auto width() const -> T {return this->data.at(0);}
-    Pure UseResult CannotFail auto height() const -> T {return this->data.at(1);}
-    Pure UseResult CannotFail auto depth() const -> T {return this->data.at(2);}
-    UseResult CannotFail          auto width() -> T& {return this->data.at(0);}
-    UseResult CannotFail          auto height() -> T& {return this->data.at(1);}
-    UseResult CannotFail          auto depth() -> T& {return this->data.at(2);}
-    Pure UseResult CannotFail auto red() const -> T {return this->data.at(0);}
-    Pure UseResult CannotFail auto green() const -> T {return this->data.at(1);}
-    Pure UseResult CannotFail auto blue() const -> T {return this->data.at(2);}
-    UseResult CannotFail          auto red() -> T& {return this->data.at(0);}
-    UseResult CannotFail          auto green() -> T& {return this->data.at(1);}
-    UseResult CannotFail          auto blue() -> T& {return this->data.at(2);}
-    Pure UseResult CannotFail auto hue() const -> T {return this->data.at(0);}
-    Pure UseResult CannotFail auto saturation() const -> T {return this->data.at(1);}
-    Pure UseResult CannotFail auto value() const -> T {return this->data.at(2);}
-    Pure UseResult CannotFail auto lightness() const -> T {return this->data.at(2);}
-    UseResult CannotFail          auto hue() -> T& {return this->data.at(0);}
-    UseResult CannotFail          auto saturation() -> T& {return this->data.at(1);}
-    UseResult CannotFail          auto value() -> T& {return this->data.at(2);}
-    UseResult CannotFail          auto lightness() -> T& {return this->data.at(0);}
-    UseResult CannotFail          auto a() -> T& {return this->data.at(1);} //Red-green axis
-    UseResult CannotFail          auto b() -> T& {return this->data.at(2);} //yellow-blue axis
-    Pure UseResult CannotFail    auto a() const -> T {return this->data.at(1);} //Red-green axis
-    Pure UseResult CannotFail    auto b() const -> T {return this->data.at(2);} //yellow-blue axis
-    UseResult CannotFail          auto xy() -> vec2<T> {return {this->x(), this->y()};}
-    UseResult CannotFail          auto bgr() -> vec3 {return {this->blue(), this->green(), this->red()};}
-    Pure UseResult CannotFail auto xy() const -> vec2<T> {return {this->x(), this->y()};}
-    Pure UseResult CannotFail auto bgr() const -> vec3 {return {this->blue(), this->green(), this->red()};}
+    Pure UseResult CannotFail auto x() const -> T {return this->data[0];}
+    Pure UseResult CannotFail auto y() const -> T {return this->data[1];}
+    Pure UseResult CannotFail auto z() const -> T {return this->data[2];}
+    UseResult CannotFail      auto x() -> T& {return this->data[0];}
+    UseResult CannotFail      auto y() -> T& {return this->data[1];}
+    UseResult CannotFail      auto z() -> T& {return this->data[2];}
+    Pure UseResult CannotFail auto width() const -> T {return this->data[0];}
+    Pure UseResult CannotFail auto height() const -> T {return this->data[1];}
+    Pure UseResult CannotFail auto depth() const -> T {return this->data[2];}
+    UseResult CannotFail      auto width() -> T& {return this->data[0];}
+    UseResult CannotFail      auto height() -> T& {return this->data[1];}
+    UseResult CannotFail      auto depth() -> T& {return this->data[2];}
+    UseResult CannotFail      auto xy() const -> axm::vec2<T> {return {this->data[0], this->data[1]};}
 
     Pure UseResult CannotFail
     auto operator == (const vec3& other) const -> bool requires(HasEquivalenceOperator<T>)

@@ -69,50 +69,14 @@ namespace axm
       return this->data[index];
     }
 
-    Pure UseResult CannotFail auto x() const ->  const T& {return this->data.at(0);}
-    Pure UseResult CannotFail auto y() const ->  const T& {return this->data.at(1);}
-    Pure UseResult CannotFail auto z() const ->  const T& {return this->data.at(2);}
-    Pure UseResult CannotFail auto w() const ->  const T& {return this->data.at(3);}
-    UseResult CannotFail          auto x() -> T& {return this->data.at(0);}
-    UseResult CannotFail          auto y() -> T& {return this->data.at(1);}
-    UseResult CannotFail          auto z() -> T& {return this->data.at(2);}
-    UseResult CannotFail          auto w() -> T& {return this->data.at(3);}
-    Pure UseResult CannotFail auto red() const ->   const T& {return this->data.at(0);}
-    Pure UseResult CannotFail auto green() const -> const T& {return this->data.at(1);}
-    Pure UseResult CannotFail auto blue() const ->  const T& {return this->data.at(2);}
-    Pure UseResult CannotFail auto alpha() const -> const T& {return this->data.at(3);}
-    UseResult CannotFail          auto red() ->   T& {return this->data.at(0);}
-    UseResult CannotFail          auto green() -> T& {return this->data.at(1);}
-    UseResult CannotFail          auto blue() ->  T& {return this->data.at(2);}
-    UseResult CannotFail          auto alpha() -> T& {return this->data.at(3);}
-    Pure UseResult CannotFail auto cyan() const ->    const T& {return this->data.at(0);}
-    Pure UseResult CannotFail auto magenta() const -> const T& {return this->data.at(1);}
-    Pure UseResult CannotFail auto yellow() const ->  const T& {return this->data.at(2);}
-    Pure UseResult CannotFail auto black() const ->   const T& {return this->data.at(3);}
-    UseResult CannotFail          auto cyan() ->    T& {return this->data.at(0);}
-    UseResult CannotFail          auto magenta() -> T& {return this->data.at(1);}
-    UseResult CannotFail          auto yellow() ->  T& {return this->data.at(2);}
-    UseResult CannotFail          auto black() ->   T& {return this->data.at(3);}
-    Pure UseResult CannotFail auto hue() const ->        const T& {return this->data.at(0);};
-    Pure UseResult CannotFail auto saturation() const -> const T& {return this->data.at(1);};
-    Pure UseResult CannotFail auto value() const ->      const T& {return this->data.at(2);};
-    Pure UseResult CannotFail auto lightness() const ->  const T& {return this->data.at(2);};
-    Pure UseResult CannotFail auto brightness() const -> const T& {return this->data.at(2);};
-    UseResult CannotFail          auto hue() ->        T& {return this->data.at(0);};
-    UseResult CannotFail          auto saturation() -> T& {return this->data.at(1);};
-    UseResult CannotFail          auto value() ->      T& {return this->data.at(2);};
-    UseResult CannotFail          auto lightness() ->  T& {return this->data.at(2);};
-    UseResult CannotFail          auto brightness() -> T& {return this->data.at(2);};
-    Pure UseResult CannotFail auto argb() const -> vec4 {return vec3{this->alpha(), this->red(), this->green(), this->blue()};}
-    Pure UseResult CannotFail auto bgra() const -> vec4 {return vec3{this->blue(), this->green(), this->red(), this->alpha()};}
-    Pure UseResult CannotFail auto abgr() const -> vec4 {return vec3{this->alpha(), this->blue(), this->green(), this->red()};}
-    Pure UseResult CannotFail auto rgb() const -> vec3<T> {return vec3{this->red(), this->green(), this->blue()};}
-    Pure UseResult CannotFail auto bgr() const -> vec3<T> {return vec3{this->blue(), this->green(), this->red()};}
-    Pure UseResult CannotFail auto argb() -> vec4 {return vec3{this->alpha(), this->red(), this->green(), this->blue()};}
-    Pure UseResult CannotFail auto abgr() -> vec4 {return vec3{this->alpha(), this->blue(), this->green(), this->red()};}
-    Pure UseResult CannotFail auto bgra() -> vec4 {return vec3{this->blue(), this->green(), this->red(), this->alpha()};}
-    Pure UseResult CannotFail auto rgb() -> vec3<T> {return vec3{this->red(), this->green(), this->blue()};}
-    Pure UseResult CannotFail auto bgr() -> vec3<T> {return vec3{this->blue(), this->green(), this->red()};}
+    Pure UseResult CannotFail auto x() const ->  const T& {return this->data[0];}
+    Pure UseResult CannotFail auto y() const ->  const T& {return this->data[1];}
+    Pure UseResult CannotFail auto z() const ->  const T& {return this->data[2];}
+    Pure UseResult CannotFail auto w() const ->  const T& {return this->data[3];}
+    UseResult CannotFail      auto x() -> T& {return this->data[0];}
+    UseResult CannotFail      auto y() -> T& {return this->data[1];}
+    UseResult CannotFail      auto z() -> T& {return this->data[2];}
+    UseResult CannotFail      auto w() -> T& {return this->data[3];}
 
     CannotFail
     auto operator = (const vec3<T>& other) -> vec4&
